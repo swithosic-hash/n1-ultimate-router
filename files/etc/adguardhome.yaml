@@ -1,0 +1,29 @@
+bind_host: 0.0.0.0
+bind_port: 3000
+
+users:
+  - name: root
+    password: ""
+
+dns:
+  bind_hosts:
+    - 0.0.0.0
+  port: 53
+  protection_enabled: true
+  upstream_dns:
+    - https://dns.alidns.com/dns-query
+    - https://dns.google/dns-query
+  bootstrap_dns:
+    - 223.5.5.5
+    - 8.8.8.8
+  filtering_enabled: true
+
+filters:
+  - enabled: true
+    url: https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/BaseFilter/sections/adservers.txt
+  - enabled: true
+    url: https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+  - enabled: true
+    url: https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/SmartTV-AGH.txt
+  - enabled: true
+    url: https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/Filters/filter_15_Lite.txt

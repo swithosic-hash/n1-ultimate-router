@@ -1,0 +1,38 @@
+mixed-port: 7890
+mode: rule
+log-level: info
+
+proxy-groups:
+  - name: AUTO
+    type: fallback
+    url: http://www.gstatic.com/generate_204
+    interval: 3600
+    tolerance: 50
+    proxies:
+      - 所有节点
+
+  - name: STREAM
+    type: select
+    proxies:
+      - AUTO
+
+  - name: GAME
+    type: select
+    proxies:
+      - DIRECT
+      - AUTO
+
+  - name: Proxy
+    type: select
+    proxies:
+      - AUTO
+      - DIRECT
+
+rules:
+  - GEOIP,CN,DIRECT
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - DOMAIN-SUFFIX,qq.com,DIRECT
+  - DOMAIN-SUFFIX,netflix.com,STREAM
+  - DOMAIN-SUFFIX,youtube.com,Proxy
+  - DOMAIN-SUFFIX,steam.com,GAME
+  - MATCH,Proxy
